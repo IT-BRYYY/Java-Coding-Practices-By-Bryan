@@ -48,6 +48,8 @@ interface Reservable {
     boolean reserve(int quantity);
 
     boolean release(int quantity);
+
+    void reserveItem();
 }
 
 class ElectronicItem extends InventoryItem implements Reservable {
@@ -87,6 +89,11 @@ class ElectronicItem extends InventoryItem implements Reservable {
         updateReservedStock(-quantity);
         return true;
     }
+
+    @Override
+    public void reserveItem() {
+
+    }
 }
 
 class ClothingItem extends InventoryItem implements Reservable {
@@ -125,6 +132,11 @@ class ClothingItem extends InventoryItem implements Reservable {
 
         updateReservedStock(-quantity);
         return true;
+    }
+
+    @Override
+    public void reserveItem() {
+
     }
 }
 

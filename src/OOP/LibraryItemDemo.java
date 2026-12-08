@@ -14,11 +14,11 @@ abstract class LibraryItem {
     public abstract int getLoanPeriod();
 }
 
-interface Reservable {
+interface Reservablee {
     void reserveItem();
 }
 
-class PrintedBook extends LibraryItem implements Reservable {
+class PrintedBook extends LibraryItem implements Reservablee {
 
     public PrintedBook(String title) {
         super(title);
