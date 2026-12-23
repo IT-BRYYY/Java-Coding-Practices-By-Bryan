@@ -17,11 +17,6 @@ abstract class Product {
         return basePrice;
     }
 
-
-    public void setBasePrice(double basePrice){
-        this.basePrice = basePrice;
-    }
-
     public abstract double finalPrice();
 
 }
@@ -73,9 +68,43 @@ class StoreCart {
         };
 
         for(Product p : products){
-            double cartTotal = 0;
+
             System.out.println(p.getProductName() + ": " + p.finalPrice());
 
         }
+        System.out.println("Cart Total: " + getCartTotal(products));
+        System.out.println("Most Expensive: " + getMostExpensive(products).getProductName());
+        System.out.println("Items above 100.0: " + countAbove(products, 100));
+
+    }
+    public static double getCartTotal(Product[] products) {
+        double total =  0;
+
+        for(Product p : products){
+            total += p.finalPrice();
+        }
+        return total;
+    }
+
+    public static Product getMostExpensive(Product[] products){
+        Product best = products[0];
+
+        for(Product p : products){
+            if(p.finalPrice() > best.finalPrice()){
+                 best = p;
+            }
+        }
+        return best;
+    }
+
+    public static int countAbove(Product[] products, double limit){
+        int count = 0;
+
+        for(Product p : products){
+            if(p.finalPrice() > limit){
+                count++;
+            }
+        }
+        return count;
     }
 }
