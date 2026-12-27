@@ -1,4 +1,4 @@
-package OOP;
+package Applications;
 
 abstract class TransportFare {
     private String destination;
